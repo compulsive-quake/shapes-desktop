@@ -1,0 +1,28 @@
+{
+  "about": "One entry per release, newest first.",
+  "releases": [
+    {
+      "version": "2.55.1",
+      "date": "2026-12-29",
+      "added": [
+        "Desktop app: its own source and releases, built by GitHub Actions and scanned with VirusTotal; code it does not use is gone"
+      ],
+      "areas": [],
+      "checks": []
+    },
+    {
+      "version": "2.55.0",
+      "date": "2026-12-28",
+      "added": [
+        "Desktop app for Windows: runs from its own folder without a server, a Shapes login or an installer, and uses its own Claude account",
+        "Desktop app: finds the Bambu printer on the network and walks through LAN Only Mode, Developer Mode and the access code",
+        "The 3D view rests while nothing moves, so the page uses far less of the graphics card"
+      ],
+      "areas": [
+        "interface",
+        "printer"
+      ],
+      "checks": []
+    }
+  ]
+}

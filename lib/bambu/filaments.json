@@ -1,0 +1,103 @@
+{
+  "about": "Shapes filament library (lib/print-settings.js). base = a Bambu system filament for the X2D 0.4 (lib/bambu/system_filaments.json, refreshed by node lib/print-settings.js import-bambu; add a base to \"import\" or use it in a profile, then re-import). overrides = settings that differ from the base: one value for every nozzle variant, or a list of 6. A profile with overrides goes into the 3MF under its own name, inheriting from its base. default = the project filament when none is chosen.",
+  "import": [
+    "*"
+  ],
+  "filaments": [
+    {
+      "id": "pla",
+      "name": "Bambu PLA Basic",
+      "base": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+      "type": "PLA",
+      "colour": "#F2F2F2",
+      "default": true,
+      "note": "Stock Bambu profile."
+    },
+    {
+      "id": "pla-matte",
+      "name": "Bambu PLA Matte",
+      "base": "Bambu PLA Matte @BBL X2D 0.4 nozzle",
+      "type": "PLA",
+      "colour": "#E8E4DA",
+      "note": "Stock Bambu profile."
+    },
+    {
+      "id": "pla-tough",
+      "name": "Bambu PLA Tough+",
+      "base": "Bambu PLA Tough+ @BBL X2D 0.4 nozzle",
+      "type": "PLA",
+      "colour": "#D9D9D9",
+      "note": "Stock Bambu profile: tougher PLA for clips and mounts."
+    },
+    {
+      "id": "petg",
+      "name": "Bambu PETG Basic",
+      "base": "Bambu PETG Basic @BBL X2D 0.4 nozzle",
+      "type": "PETG",
+      "colour": "#0086D6",
+      "note": "Stock Bambu profile."
+    },
+    {
+      "id": "petg-slow",
+      "name": "Shapes PETG Basic slow",
+      "base": "Bambu PETG Basic @BBL X2D 0.4 nozzle",
+      "type": "PETG",
+      "colour": "#0086D6",
+      "note": "Slower and less cooled than stock, for strong layer bonding and fewer stringy, under-extruded walls: max flow 9 mm³/s (stock 15-ish), part fan 20-40 % (stock up to 60 %).",
+      "overrides": {
+        "filament_max_volumetric_speed": "9",
+        "fan_min_speed": "20",
+        "fan_max_speed": "40",
+        "overhang_fan_speed": "70"
+      }
+    },
+    {
+      "id": "petg-hf",
+      "name": "Bambu PETG HF",
+      "base": "Bambu PETG HF @BBL X2D 0.4 nozzle",
+      "type": "PETG",
+      "colour": "#1E1E1E",
+      "note": "Stock Bambu profile."
+    },
+    {
+      "id": "asa",
+      "name": "Bambu ASA",
+      "base": "Bambu ASA @BBL X2D 0.4 nozzle",
+      "type": "ASA",
+      "colour": "#F2F2F2",
+      "note": "Stock Bambu profile: outdoor parts (UV, heat)."
+    },
+    {
+      "id": "abs",
+      "name": "Bambu ABS",
+      "base": "Bambu ABS @BBL X2D 0.4 nozzle",
+      "type": "ABS",
+      "colour": "#F2F2F2",
+      "note": "Stock Bambu profile."
+    },
+    {
+      "id": "tpu",
+      "name": "Bambu TPU 95A HF",
+      "base": "Bambu TPU 95A HF @BBL X2D 0.4 nozzle",
+      "type": "TPU",
+      "colour": "#333333",
+      "note": "Stock Bambu profile: flexible parts, external spool."
+    },
+    {
+      "id": "pla-cf",
+      "name": "Bambu PLA-CF",
+      "base": "Bambu PLA-CF @BBL X2D 0.4 nozzle",
+      "type": "PLA-CF",
+      "colour": "#2B2B2B",
+      "note": "Stock Bambu profile: stiff parts (hardened nozzle)."
+    },
+    {
+      "id": "support-pla",
+      "name": "Bambu Support For PLA",
+      "base": "Bambu Support For PLA @BBL X2D 0.4 nozzle",
+      "type": "PLA-S",
+      "colour": "#FFFFFF",
+      "note": "Support interface for PLA parts."
+    }
+  ]
+}

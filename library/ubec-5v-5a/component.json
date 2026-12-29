@@ -1,0 +1,44 @@
+{
+  "name": "5 V 5 A UBEC",
+  "category": "power",
+  "description": "Switching BEC, 2S-6S in, 5 V 5 A out (Hobbywing or generic).",
+  "specs": {
+    "Input": "2S-6S (7-26 V)",
+    "Output": "5 V (some 6 V by jumper), 5 A continuous"
+  },
+  "pins": [
+    {
+      "id": "inp",
+      "label": "IN +",
+      "side": "left",
+      "type": "power"
+    },
+    {
+      "id": "inn",
+      "label": "IN −",
+      "side": "left",
+      "type": "gnd"
+    },
+    {
+      "id": "outp",
+      "label": "OUT + 5 V",
+      "side": "right",
+      "type": "power"
+    },
+    {
+      "id": "outn",
+      "label": "OUT −",
+      "side": "right",
+      "type": "gnd"
+    }
+  ],
+  "shape": {
+    "box": [
+      40,
+      18,
+      10
+    ]
+  },
+  "color": "#30343a",
+  "pcb": false
+}

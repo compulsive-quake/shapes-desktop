@@ -1,0 +1,54 @@
+{
+  "name": "NEMA 17 stepper (17HS4401, 40 mm)",
+  "category": "motor",
+  "description": "The common 3D-printer stepper: 1.8° a step, 42 x 42 mm, 5 mm D-shaft.",
+  "specs": {
+    "Body": "42.3 x 42.3 x 40 mm, M3 holes 31 mm apart, 22 mm boss",
+    "Shaft": "5 mm D, 24 mm long",
+    "Torque": "4.0 kg.cm holding (40 N.cm)",
+    "Current": "1.7 A per phase",
+    "Steps": "200 a turn (1.8°)"
+  },
+  "pins": [
+    {
+      "id": "a1",
+      "label": "A+ (black)",
+      "side": "left"
+    },
+    {
+      "id": "a2",
+      "label": "A- (green)",
+      "side": "left"
+    },
+    {
+      "id": "b1",
+      "label": "B+ (red)",
+      "side": "left"
+    },
+    {
+      "id": "b2",
+      "label": "B- (blue)",
+      "side": "left"
+    }
+  ],
+  "shape": {
+    "box": [
+      42.3,
+      42.3,
+      40
+    ]
+  },
+  "color": "#30343a",
+  "actuator": {
+    "kind": "stepper",
+    "torque": 3.5,
+    "stall": 4,
+    "at": 12,
+    "rpm": 300,
+    "range": "continuous",
+    "weight": 280,
+    "current": 1.7,
+    "note": "typical figures from the maker’s listing and common datasheets, not measured; clones vary; torque falls with speed, about half by 300 rpm"
+  },
+  "pcb": false
+}

@@ -1,0 +1,82 @@
+{
+  "name": "ACS712-05B current sensor module",
+  "category": "sensor",
+  "description": "Hall-effect current sensor breakout, ±5 A, analog output, isolated from the measured line.",
+  "specs": {
+    "Range": "±5 A",
+    "Output": "VCC/2 at 0 A (2.5 V at 5 V), 185 mV per A",
+    "Supply": "5 V",
+    "Board": "about 31 x 13 mm, screw terminal for the measured line"
+  },
+  "pins": [
+    {
+      "id": "vcc",
+      "label": "VCC (5 V)",
+      "side": "left",
+      "type": "power"
+    },
+    {
+      "id": "gnd",
+      "label": "GND",
+      "side": "left",
+      "type": "gnd"
+    },
+    {
+      "id": "out",
+      "label": "OUT (analog)",
+      "side": "left",
+      "note": "at 5 V supply: 2.5 V at 0 A, +0.185 V per A; stays under 3.1 V up to about 3 A, check the ESP ADC range (11 dB attenuation) or add a divider"
+    },
+    {
+      "id": "ipp",
+      "label": "IP+",
+      "side": "right",
+      "type": "power"
+    },
+    {
+      "id": "ipn",
+      "label": "IP−",
+      "side": "right",
+      "type": "power"
+    }
+  ],
+  "shape": {
+    "box": [
+      31,
+      13,
+      10
+    ]
+  },
+  "color": "#a02030",
+  "pcb": {
+    "size": [
+      12,
+      5
+    ],
+    "holes": {
+      "vcc": [
+        0,
+        1
+      ],
+      "out": [
+        0,
+        2
+      ],
+      "gnd": [
+        0,
+        3
+      ]
+    },
+    "pads": {
+      "ipp": [
+        10.5,
+        1
+      ],
+      "ipn": [
+        10.5,
+        3
+      ]
+    },
+    "note": "31 x 13 mm, 3-pin header at one end (order VCC, OUT, GND assumed: check the silkscreen); IP+ / IP- are the screw terminal at the other end, wired with leads; terminal positions (pads) approximate"
+  }
+}

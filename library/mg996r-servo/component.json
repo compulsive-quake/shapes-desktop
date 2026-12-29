@@ -1,0 +1,53 @@
+{
+  "name": "TowerPro MG996R standard servo",
+  "category": "motor",
+  "description": "Standard-size metal-gear servo, about 180°, 25T spline. Cheap and strong, but with a dead band and a few degrees of play.",
+  "specs": {
+    "Case": "40.7 x 19.7 x 42.9 mm, tabs 54.5 mm, holes 49.5 x 10 mm",
+    "Torque": "9.4 kg.cm at 4.8 V, 11 at 6 V (stall)",
+    "Speed": "0.17 s / 60° at 4.8 V, 0.14 at 6 V",
+    "Supply": "4.8-7.2 V",
+    "Current": "up to 2.5 A stalled",
+    "Signal": "500-2500 us"
+  },
+  "pins": [
+    {
+      "id": "sig",
+      "label": "Signal (orange)",
+      "side": "left"
+    },
+    {
+      "id": "vp",
+      "label": "V+ (red)",
+      "side": "left",
+      "type": "power"
+    },
+    {
+      "id": "gnd",
+      "label": "GND (brown)",
+      "side": "left",
+      "type": "gnd"
+    }
+  ],
+  "shape": {
+    "box": [
+      40.7,
+      19.7,
+      42.9
+    ]
+  },
+  "color": "#20242a",
+  "actuator": {
+    "kind": "servo",
+    "torque": 9,
+    "stall": 11,
+    "at": 6,
+    "speed": 0.14,
+    "range": 180,
+    "weight": 55,
+    "current": 2.5,
+    "backlash": 1,
+    "note": "typical figures from the maker’s listing and common datasheets, not measured; clones vary; more play than a digital servo"
+  },
+  "pcb": false
+}

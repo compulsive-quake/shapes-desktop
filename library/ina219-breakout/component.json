@@ -1,0 +1,88 @@
+{
+  "name": "INA219 current sensor breakout",
+  "category": "sensor",
+  "description": "High-side current / voltage monitor on I2C, 0.1 ohm shunt (to 3.2 A), address 0x40 by default.",
+  "specs": {
+    "Range": "±3.2 A with the stock 0.1 Ω shunt, 26 V max on VIN",
+    "Supply": "3-5.5 V",
+    "Bus": "I2C, 0x40-0x4F (A0/A1)",
+    "Board": "about 25.5 x 22.5 mm, two 2.5 mm holes"
+  },
+  "pins": [
+    {
+      "id": "vcc",
+      "label": "VCC",
+      "side": "left",
+      "type": "power"
+    },
+    {
+      "id": "gnd",
+      "label": "GND",
+      "side": "left",
+      "type": "gnd"
+    },
+    {
+      "id": "scl",
+      "label": "SCL",
+      "side": "left"
+    },
+    {
+      "id": "sda",
+      "label": "SDA",
+      "side": "left"
+    },
+    {
+      "id": "vinp",
+      "label": "VIN+",
+      "side": "right",
+      "type": "power"
+    },
+    {
+      "id": "vinn",
+      "label": "VIN−",
+      "side": "right",
+      "type": "power"
+    }
+  ],
+  "shape": {
+    "box": [
+      25.5,
+      22.5,
+      3
+    ]
+  },
+  "color": "#5a3a8a",
+  "pcb": {
+    "size": [
+      10,
+      9
+    ],
+    "holes": {
+      "vcc": [
+        2,
+        8
+      ],
+      "gnd": [
+        3,
+        8
+      ],
+      "scl": [
+        4,
+        8
+      ],
+      "sda": [
+        5,
+        8
+      ],
+      "vinn": [
+        6,
+        8
+      ],
+      "vinp": [
+        7,
+        8
+      ]
+    },
+    "note": "Adafruit-style 25.5 x 22.5 mm, 6-pin header along one edge in the order VCC GND SCL SDA VIN- VIN+ (unverified for this board)"
+  }
+}

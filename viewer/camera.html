@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shapes · printer camera</title>
+<link rel="icon" href="/viewer/icon-192.png">
+<style>
+  /* The printer panel's ⧉ opens this: the live camera in its own window, any size. The server keeps one live
+     viewer, so opening it moves the stream here (the panel goes back to a still per layer). */
+  html,body{margin:0;height:100%;background:#0d0f12;color:#cfd6df;font:13px system-ui,sans-serif;overflow:hidden}
+  #bar{position:fixed;top:8px;right:8px;display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:8px;background:#14171ccc;opacity:.25;transition:opacity .2s;z-index:2}
+  body:hover #bar,#bar:focus-within{opacity:1}
+  select,button{background:#1a1f26;color:#cfd6df;border:1px solid #2a3039;border-radius:6px;padding:3px 6px;font:inherit}
+  #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  #msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#8f99a6}
+</style>
+</head>
+<body>
+<img id="cam" alt="">
+<div id="msg">connecting to the camera…</div>
+<div id="bar">
+  <select id="fps" title="Frames a second (the camera sends 30 at most)"><option value="5">5 FPS</option><option value="10">10 FPS</option><option value="15">15 FPS</option><option value="20">20 FPS</option><option value="30">30 FPS</option></select>
+  <select id="w" title="Picture width"><option value="960">540p</option><option value="1280">720p</option><option value="1920">1080p</option></select>
+  <button id="full" title="Full screen (Esc leaves)">⛶</button>
+</div>
+<script>
+  const $ = id => document.getElementById(id), cam = $('cam'), msg = $('msg');
+  const fps = $('fps'), w = $('w');
+  fps.value = localStorage.getItem('camPopFps') || '30';   // the camera's best by default; a change is remembered
+  w.value = localStorage.getItem('camPopW') || '1920';
+  let retry = null;
+  function start() {
+    clearTimeout(retry); msg.hidden = false; msg.textContent = 'connecting to the camera…';
+    cam.src = `/printer/live?fps=${fps.value}&w=${w.value}&t=${Date.now()}`;
+  }
+  cam.onload = () => { msg.hidden = true; };   // Chrome fires load for each frame of the stream
+  cam.onerror = () => { msg.hidden = false; msg.textContent = 'no picture: trying again…'; retry = setTimeout(start, 3000); };
+  fps.onchange = () => { localStorage.setItem('camPopFps', fps.value); start(); };
+  w.onchange = () => { localStorage.setItem('camPopW', w.value); start(); };
+  $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  addEventListener('pagehide', () => { cam.src = ''; });   // closing the window ends the stream on the server
+  start();
+</script>
+</body>
+</html>

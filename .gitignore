@@ -1,0 +1,8 @@
+node_modules/
+desktop/target/
+projects/*
+!projects/.gitkeep
+build.json
+.env
+__pycache__/
+library/_*

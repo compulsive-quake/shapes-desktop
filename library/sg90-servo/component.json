@@ -1,0 +1,52 @@
+{
+  "name": "TowerPro SG90 micro servo",
+  "category": "motor",
+  "description": "9 g plastic-gear micro servo, 180°, 21T spline. Light loads only: flaps, pointers, latches.",
+  "specs": {
+    "Case": "22.5 x 12.2 x 22.7 mm, tabs 32.2 mm tip to tip, holes 27.5 mm apart",
+    "Torque": "1.8 kg.cm at 4.8 V (stall)",
+    "Speed": "0.1 s / 60° at 4.8 V",
+    "Supply": "4.8-6 V",
+    "Signal": "500-2400 us, 1500 us = centre",
+    "Gears": "plastic, strips under shock"
+  },
+  "pins": [
+    {
+      "id": "sig",
+      "label": "Signal (orange)",
+      "side": "left"
+    },
+    {
+      "id": "vp",
+      "label": "V+ (red)",
+      "side": "left",
+      "type": "power"
+    },
+    {
+      "id": "gnd",
+      "label": "GND (brown)",
+      "side": "left",
+      "type": "gnd"
+    }
+  ],
+  "shape": {
+    "box": [
+      22.5,
+      12.2,
+      22.7
+    ]
+  },
+  "color": "#2a6fd0",
+  "actuator": {
+    "kind": "servo",
+    "torque": 1.5,
+    "stall": 1.8,
+    "at": 4.8,
+    "speed": 0.1,
+    "range": 180,
+    "weight": 9,
+    "current": 0.65,
+    "note": "typical figures from the maker’s listing and common datasheets, not measured; clones vary"
+  },
+  "pcb": false
+}

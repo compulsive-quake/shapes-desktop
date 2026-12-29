@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shapes · timelapse</title>
+<link rel="icon" href="/viewer/icon-192.png">
+<style>
+  /* The print log's ⧉ on a timelapse opens this: the video in its own window, any size. The X2D squeezes its 4:3
+     camera picture into a 16:9 video, so it is shown in a 4:3 box (object-fit: fill) to look right again. */
+  html,body{margin:0;height:100%;background:#0d0f12;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  video{width:min(100vw,calc(100vh * 4 / 3));aspect-ratio:4/3;object-fit:fill;background:#000}
+</style>
+</head>
+<body>
+<video id="v" autoplay muted loop playsinline controls controlslist="nofullscreen"></video>
+<script>
+  const src = new URLSearchParams(location.search).get('src') || '';
+  if (/^\/projects\/[^?#]+\.(mp4|mov|webm)$/i.test(src)) document.getElementById('v').src = src;   // only a project's own video
+  document.getElementById('v').ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+</script>
+</body>
+</html>

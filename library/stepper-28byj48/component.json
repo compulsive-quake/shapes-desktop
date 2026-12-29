@@ -1,0 +1,60 @@
+{
+  "name": "28BYJ-48 5 V geared stepper (with ULN2003 board)",
+  "category": "motor",
+  "description": "Small unipolar stepper with a 1:64 gearbox: slow, weak, but holds its place without power and costs little.",
+  "specs": {
+    "Body": "Ø28 x 19 mm, flange holes 35 mm apart, 5 mm D-shaft 8 mm off centre",
+    "Steps": "2048 a turn (full steps through the 1:64 gearbox; 4096 half steps)",
+    "Torque": "about 0.3 kg.cm pulling in",
+    "Speed": "about 15 rpm at most",
+    "Supply": "5 V, about 0.25 A"
+  },
+  "pins": [
+    {
+      "id": "blue",
+      "label": "Coil 1 (blue)",
+      "side": "left"
+    },
+    {
+      "id": "pink",
+      "label": "Coil 2 (pink)",
+      "side": "left"
+    },
+    {
+      "id": "yellow",
+      "label": "Coil 3 (yellow)",
+      "side": "left"
+    },
+    {
+      "id": "orange",
+      "label": "Coil 4 (orange)",
+      "side": "left"
+    },
+    {
+      "id": "red",
+      "label": "+5 V (red)",
+      "side": "left",
+      "type": "power"
+    }
+  ],
+  "shape": {
+    "cylinder": [
+      28,
+      19
+    ]
+  },
+  "color": "#c0c4c8",
+  "actuator": {
+    "kind": "stepper",
+    "torque": 0.3,
+    "stall": 0.34,
+    "at": 5,
+    "rpm": 15,
+    "range": "continuous",
+    "weight": 30,
+    "current": 0.25,
+    "backlash": 2,
+    "note": "typical figures from the maker’s listing and common datasheets, not measured; clones vary; the gearbox has a degree or two of play"
+  },
+  "pcb": false
+}

@@ -1,0 +1,51 @@
+{
+  "name": "DSSERVO DS3218 20 kg digital servo",
+  "category": "motor",
+  "description": "Standard-size digital servo, 20 kg.cm, metal gears, 25T spline; 270° or 180° versions.",
+  "specs": {
+    "Case": "40 x 20 x 40.5 mm, tabs 54.5 mm, holes 49.5 x 10 mm",
+    "Torque": "19.3 kg.cm at 5 V, 21.5 at 6.8 V (stall)",
+    "Speed": "0.16 s / 60° at 5 V, 0.14 at 6.8 V",
+    "Supply": "4.8-6.8 V",
+    "Signal": "500-2500 us"
+  },
+  "pins": [
+    {
+      "id": "sig",
+      "label": "Signal (white)",
+      "side": "left"
+    },
+    {
+      "id": "vp",
+      "label": "V+ (red)",
+      "side": "left",
+      "type": "power"
+    },
+    {
+      "id": "gnd",
+      "label": "GND (black)",
+      "side": "left",
+      "type": "gnd"
+    }
+  ],
+  "shape": {
+    "box": [
+      40,
+      20,
+      40.5
+    ]
+  },
+  "color": "#20242a",
+  "actuator": {
+    "kind": "servo",
+    "torque": 17,
+    "stall": 19.3,
+    "at": 5,
+    "speed": 0.16,
+    "range": 270,
+    "weight": 60,
+    "current": 2,
+    "note": "typical figures from the maker’s listing and common datasheets, not measured; clones vary; the 270° version (the 180° one turns less per microsecond)"
+  },
+  "pcb": false
+}

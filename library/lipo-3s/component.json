@@ -1,0 +1,31 @@
+{
+  "name": "LiPo 3S with XT60",
+  "category": "power",
+  "description": "3S lithium polymer pack, 11.1 V nominal, 12.6 V full.",
+  "specs": {
+    "Voltage": "9.9-12.6 V"
+  },
+  "pins": [
+    {
+      "id": "p",
+      "label": "BAT +",
+      "side": "right",
+      "type": "power"
+    },
+    {
+      "id": "n",
+      "label": "BAT −",
+      "side": "right",
+      "type": "gnd"
+    }
+  ],
+  "shape": {
+    "box": [
+      105,
+      34,
+      25
+    ]
+  },
+  "color": "#404850",
+  "pcb": false
+}
