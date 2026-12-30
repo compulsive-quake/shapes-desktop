@@ -51,6 +51,8 @@ import { DESKTOP, guard, followShell } from './desktop.js';
 import { createServer } from 'node:http';
 import { handoffLink, handleHandoff } from './handoff.js';
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, writeFileSync, renameSync, rmSync, createReadStream } from 'node:fs';
+import { createGzip } from 'node:zlib';
+import { pipeline } from 'node:stream';
 import { join, extname, basename, resolve, sep, dirname, relative } from 'node:path';
 import { handleChat, handleAbort, handleEvents, handleDismiss, handleReset, handleSessions, handleRestore, handleModel, handleQueue, handleUsage, startLimitWatch } from './agent.js';
 import { handleLoginStatus, handleLoginStart, handleLoginCode, handleLoginCancel } from './login.js';
@@ -1134,6 +1136,15 @@ createServer(async (req, res) => {
       const size = statSync(file).size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
       if (m) { const a = m[1] ? +m[1] : size - +m[2], b = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1; res.writeHead(206, { ...hdr, 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': b - a + 1 }); return createReadStream(file, { start: a, end: b }).pipe(res); }
       res.writeHead(200, { ...hdr, 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': size }); return createReadStream(file).pipe(res);
+    }
+    // Models are big (10 MB and more) and the page asks for the same one each time its project is opened: the browser
+    // keeps its copy and only asks whether it changed (ETag: size and mtime), and a new copy travels gzipped (about half).
+    if (extname(file).toLowerCase() === '.stl') {
+      const st = statSync(file), etag = `W/"${st.size}-${Math.round(st.mtimeMs)}"`;
+      const h = { ...hdr, ...disp, 'Content-Type': type, 'Cache-Control': 'private, no-cache', ETag: etag, Vary: 'Accept-Encoding' };
+      if (req.headers['if-none-match'] === etag) return res.writeHead(304, h).end();
+      if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) { res.writeHead(200, { ...h, 'Content-Encoding': 'gzip' }); return pipeline(createReadStream(file), createGzip({ level: 1 }), res, () => {}); }
+      res.writeHead(200, { ...h, 'Content-Length': st.size }); return pipeline(createReadStream(file), res, () => {});
     }
     res.writeHead(200, { ...hdr, ...disp, 'Content-Type': type }).end(readFileSync(file));
   } catch (e) { console.error(e); if (!res.headersSent) res.writeHead(500, hdr); res.end('error'); }

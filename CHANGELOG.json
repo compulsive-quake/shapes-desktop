@@ -5,9 +5,12 @@
       "version": "2.55.1",
       "date": "2026-12-29",
       "added": [
-        "Desktop app: its own source and releases, built by GitHub Actions and scanned with VirusTotal; code it does not use is gone"
+        "Desktop app: its own source and releases, built by GitHub Actions and scanned with VirusTotal; code it does not use is gone",
+        "Switching projects is faster: the browser keeps models it has already loaded, new ones travel compressed, and the old shape is cleared at once"
       ],
-      "areas": [],
+      "areas": [
+        "viewer"
+      ],
       "checks": []
     },
     {

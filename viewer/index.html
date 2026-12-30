@@ -1769,6 +1769,7 @@ async function refreshProjects() {
 function showProjName() { $('projname').textContent = projSel.selectedOptions[0]?.textContent || state.project || 'Open a project'; document.title = ($('projname').textContent || 'Shapes') + ' – Shape Viewer'; }
 async function selectProject(slug) {
   stashTabs();
+  if (slug !== state.project) dropMesh();   // the old project's shape must not stay on the bed while the new one downloads
   state.project = slug; state.model = ''; modelsKey = listKey = filesKey = ''; files = []; lastTrash = null; renderUndo(); if (filesShown()) refreshFiles(); mtime = 0; readme = null; models = []; sel.innerHTML = ''; modelList.innerHTML = ''; info.textContent = '';
   try { state.model = localStorage.getItem('model:' + slug) || ''; } catch {}
   loadTabs(slug); loadSplit();
@@ -1790,7 +1791,7 @@ async function refreshProject() {
     sel.innerHTML = names.map(f => `<option>${esc(f)}</option>`).join('');
     if (!names.includes(state.model)) { state.model = names[names.length - 1] || ''; mtime = 0; remember(); }
     sel.value = state.model; syncTabs(names); if (split.panes.length) showSplit();   // the panes' model lists
-    if (!state.model) { if (mesh) { detachGizmo(); scene.remove(mesh); mesh = edges = null; setSelected(false); dirty = false; updateTools(); } info.textContent = 'no models yet: use Open… or ask the chat to make one'; }
+    if (!state.model) { dropMesh(); info.textContent = 'no models yet: use Open… or ask the chat to make one'; }
   }
   ownerView.poll(p);
   applyFeatures(p.features); applyDims(p.dims);
@@ -1806,6 +1807,7 @@ async function refreshProject() {
   if (filesShown() && ++filesTick % 3 === 0) refreshFiles();
   renderList(); makeThumbnails();
 }
+function dropMesh() { if (!mesh) return; detachGizmo(); scene.remove(mesh); mesh = edges = null; setSelected(false); dirty = false; updateTools(); }
 function setModel(name) { state.model = name; sel.value = name; mtime = 0; featuresKey = ''; revsKey = ''; remember(); refreshProject(); }
 // Show a model: in its own tab when it has one, else in the current model tab, else (or when asked) in a new tab.
 function selectModel(name, newTab) {
@@ -2075,7 +2077,7 @@ async function makeThumbnails() {
   const m = models.find(m => m.preview < m.mtime && !thumb.failed.has(m.name + ':' + m.mtime)); if (!m) return;
   thumb.busy = true; const project = state.project;
   try {
-    const geo = await new STLLoader().loadAsync(`/projects/${project}/${encodeURIComponent(m.name)}?t=${m.mtime | 0}`);
+    const geo = await new STLLoader().loadAsync(`/projects/${project}/${encodeURIComponent(m.name)}?t=${Math.round(m.mtime)}`);
     const blob = await renderThumb(geo);
     await api(`/${project}/preview?name=${encodeURIComponent(m.name.replace(/\.stl$/i, '') + '.png')}`, { method: 'POST', body: blob });
   } catch (e) { console.warn('thumbnail failed for', m.name, e); thumb.failed.add(m.name + ':' + m.mtime); }
@@ -2109,7 +2111,9 @@ async function load(fit){
   status.textContent = ' loading…';
   const url = modelUrl();
   let geo;
-  try { geo = await new STLLoader().loadAsync(`${url}?t=${Date.now()}`); } catch (e) { status.textContent = ' load failed: ' + e.message; return; }
+  // ?t= is the file's mtime, not the clock: the browser keeps its copy of an unchanged model and the server answers 304
+  const shown = e => { if (modelUrl() === url && e.loaded > 2e6) status.textContent = ` loading… ${(e.loaded / 1048576).toFixed(1)} MB`; };
+  try { geo = await new STLLoader().loadAsync(`${url}?t=${Math.round(mtime)}`, shown); } catch (e) { status.textContent = ' load failed: ' + e.message; return; }
   if (modelUrl() !== url) return;   // selection changed while loading
   geo.computeVertexNormals();
   // The geometry is moved so its centre is the mesh origin (so Rotate turns it about its middle); the mesh is then
@@ -4283,7 +4287,7 @@ function plateGeo(model) {
   const info = plates.infos[model]; if (!info) return null;
   const key = state.project + '/' + model + ':' + info.mtime, hit = plates.geos.get(model);
   if (hit?.key === key) return hit.p;
-  const p = new STLLoader().loadAsync(`/projects/${state.project}/${encodeURIComponent(model)}?t=${info.mtime | 0}`).then(geo => {
+  const p = new STLLoader().loadAsync(`/projects/${state.project}/${encodeURIComponent(model)}?t=${Math.round(info.mtime)}`).then(geo => {
     geo.computeVertexNormals(); geo.computeBoundingBox(); const b = geo.boundingBox;
     const off = [(b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, b.min.z];   // the STL frame less this = the item's frame
     geo.translate(-off[0], -off[1], -off[2]);
